@@ -27,3 +27,13 @@ Read `pom.xml` from top to bottom: `modelVersion` selects the POM format; `group
 ## Step 2: Fix Java compilation and run
 
 Replace `<source>8</source>` and `<target>8</target>` with `<release>25</release>` in the Maven compiler plugin. Java modules require Java 9 or later, so a project with `module-info.java` cannot compile as Java 8 source. Reload Maven. `Launcher.main` starts JavaFX; JavaFX calls `HelloApplication.start(Stage)`, which loads `hello-view.fxml`, puts it in a `Scene`, sets the scene on the `Stage`, and shows the window. Click **Hello!** to check the event.
+
+## Step 3: Read the generated files
+
+- `pom.xml`: `groupId`, `artifactId`, and `version` identify the Maven artifact. `dependencies` list JavaFX controls and FXML plus test-scoped JUnit. The compiler plugin sets Java release 25; the JavaFX plugin names the entry class.
+- `module-info.java`: `requires` names JavaFX modules, `opens` lets the FXML loader access annotated private members, and `exports` exposes the public application package.
+- `Launcher.java`: `main` is Java's entry point. `Application.launch` starts JavaFX.
+- `HelloApplication.java`: `start` receives the window; `FXMLLoader.load` reads XML; `Scene` holds the content; `stage.show` displays it.
+- `hello-view.fxml`: `VBox` stacks controls, `fx:controller` names the controller, `fx:id` identifies the label, and `onAction` names the click method.
+- `HelloController.java`: `@FXML` allows the loader to inject the label and call the handler. `setText` changes what the user sees.
+- In IntelliJ's Maven panel, **Lifecycle** contains build phases, **Plugins** contains build tools, **Dependencies** lists libraries, and **Repositories** lists local cache and Maven Central.
