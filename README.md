@@ -57,3 +57,9 @@ The FXML root's `stylesheets="@../css/global.css"` goes one directory up from `v
 ## Step 7: Student task 1, style the form
 
 Start from `step-6` on your own branch and style `global.css` yourself. Make the title, button, and both input fields visibly different while keeping text readable. Include one hover or focus state. Test with the mouse and Tab key. The `step-7` snapshot includes the instructor's example style for comparison, not a required design.
+
+## Step 8: Add the Model
+
+`LoginModel` has no JavaFX imports. `DEMO_USERNAME` and `DEMO_PASSWORD` keep the classroom pair in one place. `authenticate` compares both inputs, stores the username on success, clears it on failure, and returns a boolean. `getCurrentUsername` exposes the stored name for the later dashboard; `signOut` clears it for the later sign-out feature. The model knows nothing about fields, buttons, FXML, scenes, or stages. The login button still has no action.
+
+Read the method line by line: `private static final` keeps each demo credential constant within the class. `private String currentUsername` stores mutable state for the current application run. `DEMO_USERNAME.equals(username)` checks the input without risking a null dereference on the constant. `&&` requires both username and password to match. On success, `currentUsername = username` records the name and `return true` reports success. On failure, `currentUsername = null` removes any old name and `return false` reports failure. The getter returns the name; `signOut()` clears it. The password is never stored as current state.
