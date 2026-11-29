@@ -37,3 +37,7 @@ Replace `<source>8</source>` and `<target>8</target>` with `<release>25</release
 - `hello-view.fxml`: `VBox` stacks controls, `fx:controller` names the controller, `fx:id` identifies the label, and `onAction` names the click method.
 - `HelloController.java`: `@FXML` allows the loader to inject the label and call the handler. `setText` changes what the user sees.
 - In IntelliJ's Maven panel, **Lifecycle** contains build phases, **Plugins** contains build tools, **Dependencies** lists libraries, and **Repositories** lists local cache and Maven Central.
+
+## Step 4: Align JavaFX versions
+
+Change both `javafx-controls` and `javafx-fxml` from 21.0.6 to 25.0.3, reload Maven, and check both entries under **Dependencies**. The JavaFX library version is separate from the Java compiler's `<release>25</release>`. The Hello window should still run.
