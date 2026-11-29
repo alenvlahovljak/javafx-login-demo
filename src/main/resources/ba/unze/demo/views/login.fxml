@@ -12,6 +12,6 @@
     <TextField fx:id="usernameField" maxWidth="300.0" promptText="Korisničko ime" />
     <Label text="Lozinka" />
     <PasswordField fx:id="passwordField" maxWidth="300.0" promptText="Lozinka" />
-    <Button fx:id="loginButton" text="Prijava" />
+    <Button fx:id="loginButton" onAction="#handleLogin" text="Prijava" />
     <Label fx:id="messageLabel" alignment="CENTER" minHeight="38.0" wrapText="true" />
 </VBox>
