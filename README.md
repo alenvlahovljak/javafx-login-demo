@@ -49,3 +49,7 @@ Change both `javafx-controls` and `javafx-fxml` from 21.0.6 to 25.0.3, reload Ma
 Read the FXML in order: `<?import ...?>` makes JavaFX classes available to the XML; the root `VBox` sets vertical layout, alignment, spacing, and preferred dimensions; `xmlns:fx` enables FXML-specific attributes; `fx:controller` identifies `LoginController`. Each `Label` displays text. `TextField` shows the username; `PasswordField` masks password characters. `promptText` is a hint, not entered data. `fx:id` is the bridge to a controller field, and `styleClass="title"` names a CSS class. The message label starts empty because no login attempt has happened.
 
 `@FXML` above a private controller field allows the loader to connect that field to the node with the same `fx:id`. The Java field name, capitalization, and FXML ID must agree. The `Button` has an ID but no `onAction` yet, so clicking it does nothing.
+
+## Step 6: Connect external CSS
+
+The FXML root's `stylesheets="@../css/global.css"` goes one directory up from `views` and then into `css`. `.root` selects the root node. JavaFX CSS properties start with `-fx-`; `-fx-background-color` changes the background. Test with a visible color and then use `#f4f7fb`. No controller code changes.

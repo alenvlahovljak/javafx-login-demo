@@ -5,6 +5,7 @@
 
 <VBox alignment="CENTER" prefHeight="342.0" prefWidth="480.0" spacing="8.0"
       xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@../css/global.css"
       fx:controller="ba.unze.demo.controllers.LoginController">
     <Label text="Prijava" styleClass="title" />
     <Label text="Korisničko ime" />
