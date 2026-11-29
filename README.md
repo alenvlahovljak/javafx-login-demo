@@ -91,3 +91,9 @@ Clear both fields between attempts. The successful case still stays on the login
 Start from `step-11` on your own branch. Keep the existing login validation. After successful `admin` / `admin` authentication, show `dashboard.fxml` in the same window, pass the same model to its controller, and display `Dobro došli, admin!`. Blank or wrong credentials must stay on the login form. Create only one model per application instance. Compare your result with `step-12` after you have tried it.
 
 Your checklist: one window remains open; both invalid cases stay on login; the successful case changes the scene; the welcome text comes from `getCurrentUsername`, not from a second hard-coded `admin` string.
+
+## Step 12: Dashboard navigation solution
+
+`LoginApplication` keeps the original `Stage`. Its `showDashboard()` loads `dashboard.fxml` once, retrieves `DashboardController`, passes the existing `LoginModel`, and replaces the scene on that stage. `LoginController` receives the application with `setApplication`; on successful authentication it asks the application to navigate. If FXML loading fails, it clears the login state and displays an error on the current form. There is still no sign-out button.
+
+Read the navigation path in order: `start(Stage stage)` remembers the window, loads login FXML, receives the login controller, calls `setModel` and `setApplication`, then shows the stage. A successful click calls `showDashboard()` on the same application. That method loads dashboard FXML, gets its controller **after** loading, passes the same model, and sets a new scene on the stored stage. `stage.show()` is not needed again because the window already exists. A caught `IOException` means the view could not be loaded; the controller clears login state and reports the failure.
