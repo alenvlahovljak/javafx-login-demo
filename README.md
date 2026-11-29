@@ -1,0 +1,25 @@
+# JavaFX Login Demo
+
+This repository follows the classroom build of a small JavaFX application. Each `step-N` branch is a snapshot after one teaching step. `step-11` is the stopping point for the independent dashboard task. `step-12` shows dashboard navigation; `step-13` and `main` also include sign out. The code and file names are English. Text shown in the login application is Bosnian; the initial Hello screen is IntelliJ's generated example.
+
+Use JDK 25, Maven, JavaFX 25.0.3 after Step 4, FXML, Scene Builder, and an external CSS file. The project uses fixed demo credentials `admin` / `admin`; there is no database or real authentication service.
+
+## Open and run
+
+Open this directory in IntelliJ IDEA as a Maven project and select JDK 25. The Maven wrapper is included. After a POM change, use **Maven → Reload All Maven Projects**. In a terminal, run `./mvnw javafx:run` on macOS/Linux or `mvnw.cmd javafx:run` on Windows. In IntelliJ, run `ba.unze.demo.Launcher` as an Application. Run the compiler with `./mvnw -q -DskipTests compile`.
+
+Use `git switch step-5` to inspect a snapshot and `git switch main` to return to the completed app. Create your own branch before changing a teaching snapshot, for example `git switch -c exercise/my-dashboard step-11`.
+
+The `step-1` snapshot intentionally preserves the Java 8 compiler setting from the generator and does not compile with `module-info.java`. Apply Step 2 or switch to `step-2` before running. The remaining numbered snapshots compile. `target/` contains generated build output and should not be edited.
+
+## MVC and ownership
+
+The **View** is FXML: it describes controls, text, and layout. The **Controller** responds to user actions and updates labels. The **Model** owns the demo credential check and the current username. `LoginApplication` owns the window (`Stage`) and creates a single `LoginModel` for that application instance. `FXMLLoader.load()` creates the view and its controller; `getController()` works only after `load()`. The application passes the same model object to each controller. This is dependency passing, not a global Singleton.
+
+`pom.xml` is Maven configuration, similar in purpose to Node's `package.json`. `module-info.java` declares Java module access; it does not download dependencies. Maven Group and Artifact in this project are `ba.unze` and `demo`, analogous in a limited way to an npm scope and package name. `mvnw` and `mvnw.cmd` run the project's Maven wrapper on Unix-like systems and Windows.
+
+## Step 1: Create the Maven JavaFX project
+
+In IntelliJ's JavaFX project wizard choose Java, Maven, and JDK 25. Set Group to `ba.unze` and Artifact to `demo`. Do not select additional libraries. The generator creates a Hello window, `pom.xml`, `module-info.java`, source files, resources, and a Maven wrapper. This snapshot retains the generated Java 8 compiler source and target values so the first run shows the compatibility problem discussed in Step 2.
+
+Read `pom.xml` from top to bottom: `modelVersion` selects the POM format; `groupId`, `artifactId`, and `version` identify this project as `ba.unze:demo:1.0-SNAPSHOT`; `dependencies` lists the libraries Maven downloads; `build/plugins` configures compilation and JavaFX execution. JUnit dependencies have `test` scope and are not part of the login interface. In `module-info.java`, `requires` declares JavaFX modules, `opens` permits FXML injection into private members, and `exports` exposes the public application package.
