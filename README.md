@@ -71,3 +71,13 @@ Read the method line by line: `private static final` keeps each demo credential 
 The order is essential: create `FXMLLoader`, call `load()` exactly once, call `getController()`, pass the model, then show the stage. `getController()` before `load()` has no created controller to return. `setModel` stores a reference to the **same** model object; it does not call `new LoginModel()`. The `final` application field prevents replacing that reference, but the model's `currentUsername` can still change. This is one model per application instance, not a global Singleton.
 
 `handleLogin(ActionEvent event)` receives the button event. The method does not need event details in this example. It reads the text fields, rejects blank input, and asks the model about a nonblank pair. `@FXML` permits the FXML loader to call this method through `onAction`. The controller chooses the visible message; the model decides whether credentials match.
+
+## Step 10: Check the three login outcomes
+
+| Username | Password | Expected result |
+| --- | --- | --- |
+| Empty | `admin` | `Potrebno je unijeti oba podatka!` |
+| `admin` | `wrong` | `Pogrešni prijavni podaci.` |
+| `admin` | `admin` | `Uspješna prijava!` |
+
+Clear both fields between attempts. The successful case still stays on the login screen. The dashboard is prepared in the next step.
