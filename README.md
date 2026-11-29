@@ -23,3 +23,7 @@ The **View** is FXML: it describes controls, text, and layout. The **Controller*
 In IntelliJ's JavaFX project wizard choose Java, Maven, and JDK 25. Set Group to `ba.unze` and Artifact to `demo`. Do not select additional libraries. The generator creates a Hello window, `pom.xml`, `module-info.java`, source files, resources, and a Maven wrapper. This snapshot retains the generated Java 8 compiler source and target values so the first run shows the compatibility problem discussed in Step 2.
 
 Read `pom.xml` from top to bottom: `modelVersion` selects the POM format; `groupId`, `artifactId`, and `version` identify this project as `ba.unze:demo:1.0-SNAPSHOT`; `dependencies` lists the libraries Maven downloads; `build/plugins` configures compilation and JavaFX execution. JUnit dependencies have `test` scope and are not part of the login interface. In `module-info.java`, `requires` declares JavaFX modules, `opens` permits FXML injection into private members, and `exports` exposes the public application package.
+
+## Step 2: Fix Java compilation and run
+
+Replace `<source>8</source>` and `<target>8</target>` with `<release>25</release>` in the Maven compiler plugin. Java modules require Java 9 or later, so a project with `module-info.java` cannot compile as Java 8 source. Reload Maven. `Launcher.main` starts JavaFX; JavaFX calls `HelloApplication.start(Stage)`, which loads `hello-view.fxml`, puts it in a `Scene`, sets the scene on the `Stage`, and shows the window. Click **Hello!** to check the event.
