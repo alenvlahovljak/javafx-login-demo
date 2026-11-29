@@ -7,12 +7,12 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class HelloApplication extends Application {
+public class LoginApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
-        Scene scene = new Scene(loader.load(), 320, 240);
-        stage.setTitle("Hello!");
+        FXMLLoader loader = new FXMLLoader(LoginApplication.class.getResource("views/login.fxml"));
+        Scene scene = new Scene(loader.load(), 480, 342);
+        stage.setTitle("Prijava");
         stage.setScene(scene);
         stage.show();
     }

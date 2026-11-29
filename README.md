@@ -41,3 +41,11 @@ Replace `<source>8</source>` and `<target>8</target>` with `<release>25</release
 ## Step 4: Align JavaFX versions
 
 Change both `javafx-controls` and `javafx-fxml` from 21.0.6 to 25.0.3, reload Maven, and check both entries under **Dependencies**. The JavaFX library version is separate from the Java compiler's `<release>25</release>`. The Hello window should still run.
+
+## Step 5: Build the login view
+
+`views/login.fxml` is the View. Its `VBox` stacks a title, username label and `TextField`, password label and `PasswordField`, login `Button`, and message `Label`. `fx:id` values match fields in `LoginController`. `fx:controller` names the class the loader creates. The controller has only fields at this stage. `Launcher` now starts `LoginApplication`, which loads `views/login.fxml` into a 480 × 342 scene. The button has no action yet. `module-info.java` opens the controller package for FXML injection.
+
+Read the FXML in order: `<?import ...?>` makes JavaFX classes available to the XML; the root `VBox` sets vertical layout, alignment, spacing, and preferred dimensions; `xmlns:fx` enables FXML-specific attributes; `fx:controller` identifies `LoginController`. Each `Label` displays text. `TextField` shows the username; `PasswordField` masks password characters. `promptText` is a hint, not entered data. `fx:id` is the bridge to a controller field, and `styleClass="title"` names a CSS class. The message label starts empty because no login attempt has happened.
+
+`@FXML` above a private controller field allows the loader to connect that field to the node with the same `fx:id`. The Java field name, capitalization, and FXML ID must agree. The `Button` has an ID but no `onAction` yet, so clicking it does nothing.
