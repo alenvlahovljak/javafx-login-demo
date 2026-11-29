@@ -81,3 +81,13 @@ The order is essential: create `FXMLLoader`, call `load()` exactly once, call `g
 | `admin` | `admin` | `Uspješna prijava!` |
 
 Clear both fields between attempts. The successful case still stays on the login screen. The dashboard is prepared in the next step.
+
+## Step 11: Prepare the dashboard View and Controller
+
+`views/dashboard.fxml` defines a centered `VBox`, a title, an empty `welcomeLabel`, and static confirmation text. It uses the same external CSS. Its `fx:controller` names `DashboardController`. `@FXML private Label welcomeLabel` is injected when the FXML is loaded. `setModel` receives the existing model and sets the greeting from `getCurrentUsername`. The app does not load the dashboard yet. The `setModel` line will run only after a later step loads the FXML and passes the model. The controller does not create a second model.
+
+### Independent task: open the dashboard
+
+Start from `step-11` on your own branch. Keep the existing login validation. After successful `admin` / `admin` authentication, show `dashboard.fxml` in the same window, pass the same model to its controller, and display `Dobro došli, admin!`. Blank or wrong credentials must stay on the login form. Create only one model per application instance. Compare your result with `step-12` after you have tried it.
+
+Your checklist: one window remains open; both invalid cases stay on login; the successful case changes the scene; the welcome text comes from `getCurrentUsername`, not from a second hard-coded `admin` string.
