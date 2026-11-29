@@ -17,6 +17,11 @@ public class LoginApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         this.stage = stage;
+        showLogin();
+        stage.show();
+    }
+
+    public void showLogin() throws IOException {
         FXMLLoader loader = new FXMLLoader(LoginApplication.class.getResource("views/login.fxml"));
         Scene scene = new Scene(loader.load(), 480, 342);
         LoginController controller = loader.getController();
@@ -24,7 +29,6 @@ public class LoginApplication extends Application {
         controller.setApplication(this);
         stage.setTitle("Prijava");
         stage.setScene(scene);
-        stage.show();
     }
 
     public void showDashboard() throws IOException {
@@ -32,6 +36,7 @@ public class LoginApplication extends Application {
         Scene scene = new Scene(loader.load(), 480, 342);
         DashboardController controller = loader.getController();
         controller.setModel(loginModel);
+        controller.setApplication(this);
         stage.setTitle("Početna stranica");
         stage.setScene(scene);
     }

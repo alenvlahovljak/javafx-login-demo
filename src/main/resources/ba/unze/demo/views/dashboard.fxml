@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 
@@ -10,4 +11,6 @@
     <Label text="Početna stranica" styleClass="title" />
     <Label fx:id="welcomeLabel" />
     <Label text="Uspješno ste se prijavili u aplikaciju." />
+    <Button text="Odjavi se" onAction="#handleLogout" />
+    <Label fx:id="errorLabel" alignment="CENTER" minHeight="38.0" wrapText="true" />
 </VBox>

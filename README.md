@@ -97,3 +97,124 @@ Your checklist: one window remains open; both invalid cases stay on login; the s
 `LoginApplication` keeps the original `Stage`. Its `showDashboard()` loads `dashboard.fxml` once, retrieves `DashboardController`, passes the existing `LoginModel`, and replaces the scene on that stage. `LoginController` receives the application with `setApplication`; on successful authentication it asks the application to navigate. If FXML loading fails, it clears the login state and displays an error on the current form. There is still no sign-out button.
 
 Read the navigation path in order: `start(Stage stage)` remembers the window, loads login FXML, receives the login controller, calls `setModel` and `setApplication`, then shows the stage. A successful click calls `showDashboard()` on the same application. That method loads dashboard FXML, gets its controller **after** loading, passes the same model, and sets a new scene on the stored stage. `stage.show()` is not needed again because the window already exists. A caught `IOException` means the view could not be loaded; the controller clears login state and reports the failure.
+
+## Step 13: Sign out solution
+
+`LoginApplication.showLogin()` creates a fresh login scene, so both input fields are empty after sign out. `DashboardController` receives the same application and model; its `handleLogout` loads the login view and then calls `loginModel.signOut()` to clear the current username. `dashboard.fxml` adds the **Odjavi se** button and an error label. If loading fails, the dashboard stays visible and shows an error. `step-13` and `main` are the completed example.
+
+Read the return path: the FXML button's `onAction="#handleLogout"` invokes the annotated dashboard method. `application.showLogin()` creates a new login controller and new empty fields, but it **does not** create another model. `loginModel.signOut()` clears the old username after the new scene loads successfully. If loading fails, the catch block leaves the current dashboard visible and writes to `errorLabel`.
+
+To practice separately, begin on `step-12` and add sign out yourself before comparing with `step-13`. Test blank input, wrong credentials, successful login, and return to an empty login form. These credentials are demonstration data only.
+
+## Read the completed source file by file
+
+Use this guide with `main` or `step-13`. Each row explains a meaningful line or small group of matching lines. Braces close the Java or XML block opened above them. Imports make the named types available to the file; they do not create objects.
+
+### `pom.xml`
+
+| Entry | Purpose |
+| --- | --- |
+| `<groupId>ba.unze</groupId>` | Identifies the organization or namespace of the Maven artifact. |
+| `<artifactId>demo</artifactId>` | Identifies this project within the group. |
+| `<version>1.0-SNAPSHOT</version>` | Marks a development version of the project. |
+| `<project.build.sourceEncoding>UTF-8</...>` | Preserves characters such as `š` and `č` in source and resources. |
+| `javafx-controls` | Provides the controls used by the UI, including labels, buttons, and text fields. |
+| `javafx-fxml` | Provides `FXMLLoader` and FXML integration. |
+| `junit-jupiter-*` with `<scope>test</scope>` | Keeps JUnit available only for tests. This exercise has no database or UI test suite. |
+| `maven-compiler-plugin` and `<release>25</release>` | Compile source for Java 25. This fixes the generator's Java 8 setting. |
+| `javafx-maven-plugin` and `<mainClass>...LoginApplication</mainClass>` | Tell Maven which JavaFX application to launch. |
+| `--enable-native-access=javafx.graphics` | Allows JavaFX graphics to call the native methods it needs on JDK 25. |
+
+### `module-info.java`
+
+| Line | Purpose |
+| --- | --- |
+| `module ba.unze.demo {` | Names the Java module. This name also appears before `/` in Maven's `mainClass`. |
+| `requires javafx.controls;` | Makes JavaFX controls available to code in this module. |
+| `requires javafx.fxml;` | Makes FXML classes available. |
+| `opens ba.unze.demo to javafx.fxml;` | Permits FXML access to the application package. |
+| `opens ba.unze.demo.controllers to javafx.fxml;` | Permits injection and handler calls on private controller members marked `@FXML`. |
+| `exports ba.unze.demo;` | Exposes the public application package to other modules. |
+
+The model package needs no `opens` statement: FXML does not create or inject `LoginModel`.
+
+### `Launcher.java` and `LoginApplication.java`
+
+| Code | Purpose |
+| --- | --- |
+| `package ba.unze.demo;` | Places these classes in the application package. |
+| `public static void main(String[] args)` | Gives Java a conventional entry point when launched from IntelliJ. |
+| `Application.launch(LoginApplication.class, args)` | Starts the JavaFX lifecycle for `LoginApplication`. |
+| `extends Application` | Lets JavaFX call `start(Stage)` after startup. |
+| `private final LoginModel loginModel = new LoginModel();` | Creates one model for this application instance. `final` fixes the reference, while model state can change. |
+| `private Stage stage;` | Keeps the original window so later navigation can reuse it. |
+| `this.stage = stage;` | Stores the window supplied by JavaFX. |
+| `showLogin(); stage.show();` | Creates the first scene, then displays the window once. |
+| `new FXMLLoader(LoginApplication.class.getResource("views/login.fxml"))` | Locates the login FXML under the application resource package. |
+| `new Scene(loader.load(), 480, 342)` | Loads the FXML exactly once and gives its root a scene of the stated size. Loading also creates its controller. |
+| `LoginController controller = loader.getController();` | Gets the controller created by that loader after `load()`. |
+| `controller.setModel(loginModel);` | Gives the controller the existing model object. |
+| `controller.setApplication(this);` | Lets the controller request a scene change from the application. |
+| `stage.setTitle("Prijava")` and `stage.setScene(scene)` | Sets the window title and visible content for login. |
+| `showDashboard()` | Repeats the loading sequence for `dashboard.fxml`, passes the same model to `DashboardController`, and replaces the scene on the same stage. |
+
+There is no second `new LoginModel()` in either scene method. A new FXML load creates a new **controller**, not a new **model**.
+
+### `LoginModel.java`
+
+| Code | Purpose |
+| --- | --- |
+| `private static final String DEMO_USERNAME = "admin";` | Stores the fixed demo username in one place. |
+| `DEMO_PASSWORD = "admin"` | Stores the fixed demo password for this classroom example. |
+| `private String currentUsername;` | Holds the current login state in memory. Its initial value is `null`. |
+| `authenticate(String username, String password)` | Receives plain input values and reports whether both match. |
+| `DEMO_USERNAME.equals(username) && DEMO_PASSWORD.equals(password)` | Requires both comparisons to succeed. Calling `equals` on constants avoids a null receiver. |
+| `currentUsername = username; return true;` | Records a successful login and reports success. |
+| `currentUsername = null; return false;` | Clears old state and reports a failed login. |
+| `getCurrentUsername()` | Lets the dashboard read the name without accessing the private field directly. |
+| `signOut()` | Clears the current name. The password is never stored as current state. |
+
+### `login.fxml` and `LoginController.java`
+
+| Code | Purpose |
+| --- | --- |
+| Root `VBox` | Stacks all controls vertically and centers them. `prefWidth`, `prefHeight`, and `spacing` set size and gaps. |
+| `stylesheets="@../css/global.css"` | Loads CSS from the sibling `css` directory. `..` moves up from `views`. |
+| `fx:controller="ba.unze.demo.controllers.LoginController"` | Tells `FXMLLoader` which controller class to create. |
+| `<Label text="Prijava" styleClass="title" />` | Displays the title and selects the `.title` CSS rule. |
+| `TextField fx:id="usernameField"` | Defines the username input and links it to the matching `@FXML` field. |
+| `PasswordField fx:id="passwordField"` | Defines masked password input and links it to its field. |
+| `Button onAction="#handleLogin"` | Calls the controller method when clicked. The `#` names a method, not a CSS ID. |
+| `Label fx:id="messageLabel"` | Receives validation and loading error messages. |
+| `@FXML` on a private field or method | Allows the FXML loader to connect to that member through the module's `opens` rule. |
+| `setModel(LoginModel loginModel)` | Stores the existing model reference; it does not create a model. |
+| `setApplication(LoginApplication application)` | Stores the application object that owns scene navigation. |
+| `getText()` | Reads the current values from both input controls. |
+| `username.isBlank() || password.isBlank()` | Detects missing input, including input made only of spaces. |
+| `return;` in the blank branch | Stops the handler before it calls the model. |
+| `loginModel.authenticate(username, password)` | Asks the model to check credentials and update login state. |
+| `application.showDashboard()` | Opens the dashboard only after the model returns `true`. |
+| `catch (IOException exception)` | Handles a failed FXML load, clears login state, shows an error, and prints details for debugging. |
+
+`ActionEvent event` represents the button action. This example does not inspect event details, but it shows that JavaFX can pass an event object to a handler.
+
+### `dashboard.fxml` and `DashboardController.java`
+
+| Code | Purpose |
+| --- | --- |
+| `<?import javafx.scene.control.Button?>` | Makes the `Button` type available to `dashboard.fxml`; without it, FXML loading fails. |
+| `fx:controller="...DashboardController"` | Creates the controller for the dashboard view. |
+| `Label fx:id="welcomeLabel"` | Gives the controller a place to show the current username. |
+| `@FXML private Label welcomeLabel;` | Receives that label after FXML loading. |
+| `setModel(LoginModel loginModel)` | Receives the existing model and reads `getCurrentUsername()` for the greeting. |
+| `welcomeLabel.setText(...)` | Changes the visible welcome message. It runs after the model is passed. |
+| `Button onAction="#handleLogout"` | Connects the sign-out button to the dashboard handler. This appears only from `step-13`. |
+| `@FXML private Label errorLabel;` | Provides a visible error if returning to login fails. |
+| `application.showLogin()` | Replaces the dashboard with a new login scene in the same stage. |
+| `loginModel.signOut()` | Clears the shared model only after the new login view loads successfully. |
+
+The complete event flow is: click **Prijava** → `LoginController` reads inputs → `LoginModel` decides → `LoginApplication` switches scenes → `DashboardController` reads the same model. The return flow is: click **Odjavi se** → `DashboardController` asks the application for a fresh login scene → the model clears its current username.
+
+### `global.css`
+
+`.root` styles the scene root, `.title` styles the title label, `.button` styles buttons, and `.text-field, .password-field` styles both kinds of input. `.button:hover` applies while the pointer is over a button; `:focused` applies while an input has keyboard focus. JavaFX property names start with `-fx-`. Change CSS to change appearance; keep input validation in the controller and credential rules in the model.
