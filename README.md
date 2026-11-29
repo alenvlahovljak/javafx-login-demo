@@ -53,3 +53,7 @@ Read the FXML in order: `<?import ...?>` makes JavaFX classes available to the X
 ## Step 6: Connect external CSS
 
 The FXML root's `stylesheets="@../css/global.css"` goes one directory up from `views` and then into `css`. `.root` selects the root node. JavaFX CSS properties start with `-fx-`; `-fx-background-color` changes the background. Test with a visible color and then use `#f4f7fb`. No controller code changes.
+
+## Step 7: Student task 1, style the form
+
+Start from `step-6` on your own branch and style `global.css` yourself. Make the title, button, and both input fields visibly different while keeping text readable. Include one hover or focus state. Test with the mouse and Tab key. The `step-7` snapshot includes the instructor's example style for comparison, not a required design.
